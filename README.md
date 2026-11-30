@@ -6,7 +6,8 @@ the shared Newt pieces already in place:
 
 - **The Newt look** from the shared [Newt library](https://github.com/sec-newt/newt-android-lib):
   Tokyo Night theme, the bundled fonts and shared headers and outlines, following
-  [NEWT_STYLE.md](NEWT_STYLE.md). Plus the newt icon, which each app gives its own badge.
+  [NEWT_STYLE.md](NEWT_STYLE.md). Plus the Newt icon: each app's own color and symbol
+  over a faint newt, drawn by `scripts/make-icon.py`.
 - **The CI checks:** tests with screenshots in light, dark and 200% text, accessibility
   checks, lint, a secret scan, a permission allowlist, and signed releases from `main`.
 - **Security files:** `SECURITY.md`, Dependabot, actions pinned to exact versions, and
@@ -21,8 +22,10 @@ the shared Newt pieces already in place:
 3. **Lock it down:** `gh-harden.sh sec-newt/newt-notes`. It applies the repo settings
    a template can't copy (rulesets, scanning, Actions limits) and asks for the shared
    signing key so releases work.
-4. **Give it its own badge:** change the badge color and symbol in
-   `app/src/main/res/drawable/ic_launcher_foreground.xml` and `ic_launcher_monochrome.xml`.
+4. **Give it its own icon:** run `scripts/make-icon.py --list` to see the symbols, then
+   `scripts/make-icon.py <symbol>`. For a new symbol, add it to the list in that script,
+   in a color no other Newt app uses, so every icon can be told apart even when small.
+   The script refuses a color that would fail the 7:1 contrast rule.
 
 ## Keeping apps in step
 
